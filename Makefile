@@ -6,7 +6,7 @@ SRC 	= 	ft_printf.c ft_putchar_pf.c ft_puthex_maj_pf.c \
 OBJ 	= $(SRC:.c=.o)
 CC		= cc
 CFLAGS 	= -Wall -Wextra -Werror
-NAME 	= printf.a
+NAME 	= libftprintf.a
 AR 		= ar -rcs
 RM 		= rm -rf
 
