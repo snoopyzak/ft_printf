@@ -1,27 +1,29 @@
 #variables
 
-SRC = $(wildcard *.c)
-OBJ = $(SRC:.c=.o)
-CC	= cc
-CFLAGS = -Wall -Wextra -Werror
-NAME = printf.a
-AR = ar -rcs
-RM = rm -rf
+SRC 	= 	ft_printf.c ft_putchar_pf.c ft_puthex_maj_pf.c \
+			ft_puthex_mini_pf.c ft_putnbr_pf.c ft_putptr_pf.c \
+       		ft_putstr_pf.c ft_putuint_pf.c
+OBJ 	= $(SRC:.c=.o)
+CC		= cc
+CFLAGS 	= -Wall -Wextra -Werror
+NAME 	= printf.a
+AR 		= ar -rcs
+RM 		= rm -rf
 
 #rules
 
-all : $(NAME)
+all 	: $(NAME)
 
 $(NAME) : $(OBJ)
 	$(AR) $(NAME) $(OBJ)
 
-%.o : %.c
+%.o 	: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-clean :
+clean 	:
 	$(RM) $(OBJ)
 
-fclean : clean
+fclean 	: clean
 	$(RM) $(NAME)
 
-re : fclean all
+re 		: fclean all
