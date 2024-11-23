@@ -11,9 +11,9 @@ void	ft_format(va_list hh, char *str, size_t *counter)
 	else if (*str == 'u')
 		ft_putuint_pf(va_arg(hh, unsigned int), counter);
 	else if (*str == 'x')
-		ft_puthex_mini_pf(va_arg(hh, unsigned long long), counter);
+		ft_puthex_mini_pf(va_arg(hh, unsigned int), counter);
 	else if (*str == 'X')
-		ft_puthex_maj_pf(va_arg(hh, unsigned long long), counter);
+		ft_puthex_maj_pf(va_arg(hh, unsigned int), counter);
 	else if (*str == 'p')
 		ft_putptr_pf(va_arg(hh, void *), counter);
 	else if (*str == '%')
@@ -26,7 +26,7 @@ int	ft_printf(const char *str, ...)
 	size_t	counter;
 
 	if (!str)
-		return (0);
+		return (-1);
 	counter = 0;
 	va_start(hh, str);
 	while (*str)
