@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: zaakrab <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/24 15:59:31 by zaakrab           #+#    #+#             */
-/*   Updated: 2024/11/24 15:59:33 by zaakrab          ###   ########.fr       */
+/*   Created: 2024/11/24 18:18:20 by zaakrab           #+#    #+#             */
+/*   Updated: 2024/11/24 18:20:04 by zaakrab          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,9 @@ int	ft_printf(const char *str, ...)
 		if (*str == '%')
 		{
 			str++;
-			if (*str)
-				ft_format(hh, (char *)str, &counter);
+			if (!*str)
+				break ;
+			ft_format(hh, (char *)str, &counter);
 		}
 		else
 			ft_putchar_pf(*str, &counter);
